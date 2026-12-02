@@ -9,7 +9,7 @@
 #' Anything needed at collision level is summarised first, then joined.
 
 # ----- Get the decoded data to join -----
-source("02_data_prep.R")
+source("data_prep/02_data_prep.R")
 
 # ----- Checks before joining ----
 # One row per collision
