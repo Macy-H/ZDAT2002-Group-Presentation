@@ -75,8 +75,8 @@ vehicle_data_decoded <- add_labels(vehicle_data, data_guide, "vehicle", vehicle_
       stringr::str_detect(vehicle_type_label, "Bus|Coach|Minibus") ~ "Public Transport",
       vehicle_type_label == "Pedal cycle" ~ "Pedal Cycle",
       TRUE ~ "Other"
-      )
-    ) |> 
+    )
+  ) |> 
   dplyr::select(dplyr::all_of(vehicle_vars_to_select))
 
 # ----- Decode the Casualty Data -----
@@ -86,19 +86,21 @@ casualty_vars_to_select <- c("collision_index", "collision_ref_no",
 
 casualty_vars_to_decode <- c("casualty_type", "casualty_severity")
 
+casualty_data <- clean_missing_data_codes(casualty_data, data_guide, "casualty", casualty_vars_to_decode)
+
 casualty_data_decoded <- add_labels(casualty_data, data_guide, "casualty", casualty_vars_to_decode) |> 
   dplyr::mutate(
     road_user_group = case_when(
       stringr::str_detect(casualty_type_label,
                           stringr::regex("pedestrian", ignore_case = TRUE)) ~ "Pedestrian",
       stringr::str_detect(casualty_type_label,
-                          stringr::regex("cycl", ignore_case = TRUE)) ~ "Cyclist",
+                          stringr::regex("\\bcyclist\\b|pedal cycle", ignore_case = TRUE)) ~ "Cyclist",
       stringr::str_detect(casualty_type_label,
                           stringr::regex("motorcycle|scooter|moped",
-                                ignore_case = TRUE)) ~ "Motorcyclist",
+                                         ignore_case = TRUE)) ~ "Motorcyclist",
       stringr::str_detect(casualty_type_label,
                           stringr::regex("car|taxi|bus|coach|minibus|goods|van|occupant",
-                                ignore_case = TRUE)) ~ "Motor Vehicle Occupant",
+                                         ignore_case = TRUE)) ~ "Motor Vehicle Occupant",
       TRUE ~ "Other"
     )
   ) |> 
