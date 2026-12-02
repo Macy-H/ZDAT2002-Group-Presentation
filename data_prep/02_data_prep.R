@@ -16,9 +16,9 @@ library(lubridate)
 library(stringr)
 
 # ----- Read the data -----
-collision_data <- readr::read_csv("data/dft-road-casualty-statistics-collision-2025.csv")
-vehicle_data  <- readr::read_csv("data/dft-road-casualty-statistics-vehicle-2025.csv")
-casualty_data <- readr::read_csv("data/dft-road-casualty-statistics-casualty-2025.csv")
+collision_data <- readr::read_csv("data/dft-road-casualty-statistics-collision-last-5-years.csv")
+vehicle_data  <- readr::read_csv("data/dft-road-casualty-statistics-vehicle-last-5-years.csv")
+casualty_data <- readr::read_csv("data/dft-road-casualty-statistics-casualty-last-5-years.csv")
 
 data_guide <- readr::read_csv("lookup/data_map.csv")
 
