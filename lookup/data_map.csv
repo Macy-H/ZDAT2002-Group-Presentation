@@ -1744,7 +1744,7 @@
 "casualty","casualty_type","21","Goods vehicle (7.5 tonnes mgw and over) occupant","introduced in 1999 specification"
 "casualty","casualty_type","22","Mobility scooter rider","introduced in 2011 specification"
 "casualty","casualty_type","23","Electric motorcycle rider or passenger","introduced in 2011 specification"
-"casualty","casualty_type","23","Personal Powered Transporter","introduced in 2024 specification"
+"casualty","casualty_type","33","Personal Powered Transporter","introduced in 2024 specification"
 "casualty","casualty_type","90","Other vehicle occupant","introduced in 2011 specification"
 "casualty","casualty_type","97","Motorcycle - unknown cc rider or passenger","introduced in 2011 specification"
 "casualty","casualty_type","98","Goods vehicle (unknown weight) occupant","introduced in 2011 specification"

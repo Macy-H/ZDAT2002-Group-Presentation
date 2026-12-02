@@ -12,5 +12,11 @@ if (!file.exists(output_file)) {
   # Remove rows that dont have a mapping
   lookup <- lookup[!is.na(lookup$code) & !is.na(lookup$label), ]
   
+  # The guide lists casualty_type 23 twice; Personal Powered Transporter should be 33
+  # (matches vehicle_type 33 and the codes used in the casualty data)
+  lookup$code[lookup$table == "casualty" &
+                lookup$field_name == "casualty_type" &
+                lookup$label == "Personal Powered Transporter"] <- "33"
+  
   write.csv(lookup, "lookup/data_map.csv", row.names = FALSE)
 }
