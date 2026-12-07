@@ -31,7 +31,8 @@ collision_vars_to_select <- c("collision_index", "collision_ref_no",
                               "collision_severity_label", "number_of_vehicles", 
                               "number_of_casualties", "speed_limit", "road_type_label",
                               "light_conditions_label", "weather_conditions_label", 
-                              "road_surface_conditions_label", "urban_or_rural_area_label")
+                              "road_surface_conditions_label", "urban_or_rural_area_label",
+                              "collision_adjusted_severity_serious")
 
 collision_vars_to_decode <- c("collision_severity", "light_conditions", 
                               "road_surface_conditions", "urban_or_rural_area", 
