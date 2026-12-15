@@ -1,0 +1,259 @@
+---
+title: "Transformation Analysis"
+author: "Arlo"
+date: "2026-12-15"
+output: html_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+setwd("..")
+
+library(dplyr)
+library(ggplot2)
+library(e1071)
+
+source("data_prep/01_build_lookup.R")
+source("data_prep/02_data_prep.R")
+source("data_prep/03_combine_datasets.R")
+source("data_prep/04_transformations.R")
+```
+
+## Required Packages
+
+```{r}
+library(ggplot2)
+library(e1071)
+```
+
+---
+
+# 1. Casualties per Vehicle
+
+This derived variable measures the average number of casualties associated with each vehicle involved in a collision.
+
+## Summary Statistics
+
+```{r}
+collision_data_joined %>%
+  summarise(
+    avg_cpv = mean(casualties_per_vehicle, na.rm = TRUE),
+    median_cpv = median(casualties_per_vehicle, na.rm = TRUE),
+    sd_cpv = sd(casualties_per_vehicle, na.rm = TRUE),
+    max_cpv = max(casualties_per_vehicle, na.rm = TRUE)
+  )
+```
+
+## Comparison by Collision Severity
+
+```{r}
+collision_data_joined %>%
+  group_by(collision_severity_label) %>%
+  summarise(
+    mean_cpv = mean(casualties_per_vehicle, na.rm = TRUE),
+    median_cpv = median(casualties_per_vehicle, na.rm = TRUE),
+    n = n()
+  ) %>%
+  arrange(desc(mean_cpv))
+```
+
+## Visualisation
+
+```{r}
+ggplot(
+  collision_data_joined,
+  aes(
+    x = collision_severity_label,
+    y = casualties_per_vehicle
+  )
+) +
+  geom_boxplot() +
+  labs(
+    title = "Casualties per Vehicle by Collision Severity",
+    x = "Collision Severity",
+    y = "Casualties per Vehicle"
+  )
+```
+
+Allows me to assess whether more severe collisions tend to have a higher number of casualties per vehicle involved.
+
+---
+
+# 2. Severe Casualties per Collision
+
+This variable represents the number of fatal and serious casualties associated with each collision.
+
+## Summary Statistics
+
+```{r}
+collision_data_joined %>%
+  summarise(
+    mean_severe = mean(n_severe_casualties, na.rm = TRUE),
+    median_severe = median(n_severe_casualties, na.rm = TRUE),
+    max_severe = max(n_severe_casualties, na.rm = TRUE)
+  )
+```
+
+## Urban vs Rural Comparison
+
+```{r}
+collision_data_joined %>%
+  group_by(urban_or_rural_area_label) %>%
+  summarise(
+    mean_severe = mean(
+      n_severe_casualties,
+      na.rm = TRUE
+    ),
+    total_severe = sum(
+      n_severe_casualties,
+      na.rm = TRUE
+    )
+  )
+```
+
+## Road Type Analysis
+
+```{r}
+collision_data_joined %>%
+  group_by(road_type_label) %>%
+  summarise(
+    mean_severe = mean(
+      n_severe_casualties,
+      na.rm = TRUE
+    ),
+    total_severe = sum(
+      n_severe_casualties,
+      na.rm = TRUE
+    )
+  ) %>%
+  arrange(desc(total_severe))
+```
+
+Allows me to see which environments and road types are associated with higher numbers of severe casualties.
+
+---
+
+# 3. Transformation of a Random Variable
+
+The original variable is highly right-skewed, with many collisions having few casualties and a small number having many casualties.
+
+A logarithmic transformation is applied:
+
+\[
+Y = \log(1 + X)
+\]
+
+where:
+
+\[
+X = \text{Number of Casualties}
+\]
+
+## Original Variable Distribution
+
+```{r}
+ggplot(
+  collision_data_joined,
+  aes(number_of_casualties)
+) +
+  geom_histogram(
+    bins = 30
+  ) +
+  labs(
+    title = "Original Casualty Distribution",
+    x = "Number of Casualties"
+  )
+```
+
+## Transformed Variable Distribution
+
+```{r}
+ggplot(
+  collision_data_joined,
+  aes(log_casualties)
+) +
+  geom_histogram(
+    bins = 30
+  ) +
+  labs(
+    title = "Log Transformed Casualty Distribution",
+    x = "log(1 + Number of Casualties)"
+  )
+```
+
+Allows me to show how a logarithmic transformation reduces skewness and compresses extreme values.
+
+---
+
+# 4. Comparing Skewness
+
+## Calculate Skewness
+
+```{r}
+skew_original <- skewness(
+  collision_data_joined$number_of_casualties,
+  na.rm = TRUE
+)
+
+skew_log <- skewness(
+  collision_data_joined$log_casualties,
+  na.rm = TRUE
+)
+```
+
+## Compare Results
+
+```{r}
+data.frame(
+  Variable = c(
+    "Original",
+    "Log Transformed"
+  ),
+  Skewness = c(
+    skew_original,
+    skew_log
+  )
+)
+```
+
+Allows me to quantify the impact of the transformation and show whether the distribution becomes more symmetric.
+
+---
+
+# 5. Correlation Analysis
+
+Investigate whether the number of vehicles involved in a collision is related to the number of casualties.
+
+## Correlation Coefficient
+
+```{r}
+collision_data_joined %>%
+  summarise(
+    correlation = cor(
+      number_of_vehicles,
+      number_of_casualties,
+      use = "complete.obs"
+    )
+  )
+```
+
+## Visualisation
+```{R}
+ggplot(
+  collision_data_joined,
+  aes(
+    number_of_vehicles,
+    number_of_casualties
+  )
+) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE
+  ) +
+  labs(
+    title = "Vehicles vs Casualties"
+  )
+```
+
+Allow me to see whether collisions involving more vehicles tend to result in more casualties.
