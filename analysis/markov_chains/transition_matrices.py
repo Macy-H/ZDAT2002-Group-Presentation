@@ -120,7 +120,7 @@ class TransitionMatrix:
 
         ax.set_xticks(range(1, 14))
         ax.set_xlabel('Weeks ahead')
-        ax.set_ylabel(f'P(at least one {target} week)')
+        ax.set_ylabel(f'P(another {target} week)')
         ax.set_ylim(0, 1)
 
 
@@ -196,7 +196,7 @@ def main() -> None:
 
     tm_urban.visualise_hit_within(ax, 'Urban')
     tm_rural.visualise_hit_within(ax, 'Rural')
-    ax.set_title('Chance of another high week within n weeks, after a high week', pad=12)
+    ax.set_title('After a high week, how likely is another one within n weeks?', pad=12)
     ax.legend(loc='lower right')
 
     #plt.savefig('img/hit_high_within_n_weeks')
