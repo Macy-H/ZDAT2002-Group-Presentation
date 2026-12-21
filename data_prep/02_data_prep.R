@@ -27,7 +27,7 @@ data_guide <- readr::read_csv("lookup/data_map.csv")
 # NOTE: We may want to add adjusted severity, I have not looked at this? 
 
 collision_vars_to_select <- c("collision_index", "collision_ref_no",
-                              "date", "collision_year", "day_of_week", "time",
+                              "date", "collision_year", "day_of_week_label", "time",
                               "collision_severity_label", "number_of_vehicles", 
                               "number_of_casualties", "speed_limit", "road_type_label",
                               "light_conditions_label", "weather_conditions_label", 
@@ -35,7 +35,7 @@ collision_vars_to_select <- c("collision_index", "collision_ref_no",
 
 collision_vars_to_decode <- c("collision_severity", "light_conditions", 
                               "road_surface_conditions", "urban_or_rural_area", 
-                              "road_type", "weather_conditions")
+                              "road_type", "weather_conditions", "day_of_week")
 
 collision_data <- clean_missing_data_codes(collision_data, data_guide, "collision", collision_vars_to_decode)
 
