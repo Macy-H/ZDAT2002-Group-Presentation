@@ -127,7 +127,7 @@ ggsave("figs/slide1_paired.png", g_pair, width = 8, height = 4, dpi = 200)
 p_severe_overall <- mean(conditioning_data$severe)
 p_severe_overall
 
-risk_by <- function(data, var, min_n = 1000) {
+risk_by <- function(data, var, min_n = 500) {
   data |>
     filter(!is.na(.data[[var]])) |>
     group_by(level = as.character(.data[[var]])) |>
